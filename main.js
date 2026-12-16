@@ -1,4 +1,5 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, shell, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, shell, nativeImage, nativeTheme } = require('electron');
+nativeTheme.themeSource = 'dark';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 if (!app.requestSingleInstanceLock()) { app.quit(); return; }
 let win, tray, quitting = false;
@@ -9,7 +10,7 @@ app.on('second-instance', show);
 
 app.whenReady().then(() => {
   win = new BrowserWindow({
-    width: 1040, height: 720, minWidth: 380, minHeight: 560, title: 'Voxa', autoHideMenuBar: true,
+    width: 1040, height: 720, minWidth: 380, minHeight: 560, title: 'Voxa', autoHideMenuBar: true, backgroundColor: '#111111',
     icon: path.join(__dirname, 'tray.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: false, nodeIntegration: false, sandbox: false }
   });
