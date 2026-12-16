@@ -7,84 +7,87 @@
 <meta name="description" content="Hold a key, speak, release. Clean text pastes wherever your cursor is. Free download for Windows.">
 <meta property="og:title" content="Voxa: free voice dictation for Windows">
 <meta property="og:description" content="Hold a key, speak, release. Clean text pastes wherever your cursor is.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0a0b;--ink:#f7f2f5;--mute:#a899a2;--line:#2e2230;--pink:#ff2e93;--card:#181318}
+:root{color-scheme:dark;--bg:#0e0f10;--plane:#141516;--card:#1a1b1d;--line:#2b2d30;--ink:#e9eaeb;--mute:#9da1a6;--sel:#2c2e31;--btn:#d9dbdd;--rec:#e5484d;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
-a{color:var(--pink)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:hidden}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,#tryBox:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 22px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
-.logo{width:34px;height:34px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--btn);display:grid;place-items:center}
 .logo svg{width:20px;height:20px}
-nav a.l{color:var(--mute);text-decoration:none;font-size:15px;margin-left:20px}
-.hero{padding:56px 0 40px;text-align:center;background:radial-gradient(60% 80% at 50% 0%,#3d1029 0%,transparent 70%)}
-h1{font-size:clamp(40px,8vw,72px);line-height:1.02;letter-spacing:-.03em;margin-bottom:18px}
-h1 em{font-style:normal;color:var(--pink)}
-.sub{color:var(--mute);font-size:clamp(18px,2.6vw,21px);max-width:620px;margin:0 auto 30px}
-.btn{display:inline-block;background:var(--pink);color:#fff;font-weight:700;font-size:19px;text-decoration:none;padding:17px 32px;border-radius:14px;box-shadow:0 0 0 6px rgba(255,46,147,.18)}
-.btn:hover{filter:brightness(1.08)}
-.btn2{display:inline-flex;align-items:center;gap:9px;margin-left:10px;color:var(--ink);font-weight:700;font-size:19px;text-decoration:none;padding:15px 26px;border-radius:14px;border:2px solid #3a2535;background:#111010}
-.btn2:hover{border-color:var(--pink)}
-.btn2 svg{width:22px;height:22px}
-.btn2 small{font-weight:500;color:var(--mute);font-size:14px}
+nav a.l{color:var(--mute);text-decoration:none;font-size:15px;margin-left:16px}
+nav a.l:first-child{margin-left:0}
+nav a.l:hover{color:var(--ink)}
+.hero{padding:56px 0 40px;text-align:center}
+h1{font-size:clamp(34px,6vw,56px);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--mute)}
+.sub{color:var(--mute);font-size:clamp(16px,2.4vw,19px);max-width:620px;margin:0 auto 28px}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;padding:10px 20px;border-radius:8px;border:1px solid var(--line);vertical-align:middle}
+.btn{background:var(--btn);color:#141516;border-color:var(--btn)}
+.btn:hover{background:#fff;border-color:#fff}
+.btn2{margin-left:10px;color:var(--ink);background:var(--plane)}
+.btn2:hover{background:var(--sel)}
+.btn2 svg{width:20px;height:20px}
+.btn2 small{font-weight:400;color:var(--mute);font-size:13px}
 @media(max-width:560px){.btn2{margin:12px 0 0}}
 
 .note{color:var(--mute);font-size:14px;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:12px;margin-top:44px;background:#111010;border:1px solid #3a2535;border-radius:99px;padding:8px 22px 8px 8px}
+.pill{display:inline-flex;align-items:center;gap:12px;margin-top:44px;background:var(--plane);border:1px solid var(--line);border-radius:99px;padding:8px 22px 8px 8px}
 .pill .logo{width:42px;height:42px}.pill .logo svg{width:24px;height:24px}
 .bars{display:flex;align-items:center;gap:5px;height:34px}
-.bars i{width:5px;border-radius:3px;background:var(--pink);animation:b 1s ease-in-out infinite}
+.bars i{width:5px;border-radius:3px;background:var(--rec);animation:b 1s ease-in-out infinite}
 .bars i:nth-child(1){height:10px;animation-delay:-.9s}.bars i:nth-child(2){height:22px;animation-delay:-.7s}.bars i:nth-child(3){height:30px;animation-delay:-.5s}.bars i:nth-child(4){height:18px;animation-delay:-.3s}.bars i:nth-child(5){height:26px;animation-delay:-.1s}.bars i:nth-child(6){height:12px;animation-delay:-.6s}.bars i:nth-child(7){height:20px;animation-delay:-.4s}
 @keyframes b{50%{transform:scaleY(.35)}}
 @media(prefers-reduced-motion:reduce){.bars i{animation:none}}
-.try{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:680px}
+.try{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:680px}
 .try .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.keybtn{font:inherit;font-weight:700;color:var(--ink);background:#0b0a0b;border:2px dashed #5a3a4c;border-radius:12px;padding:10px 20px;min-width:150px;cursor:pointer}
-.keybtn.wait{border-color:var(--pink);color:var(--pink)}
-.keybtn.set{border-style:solid;border-color:var(--pink)}
+.keybtn{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px dashed var(--mute);border-radius:6px;padding:10px 20px;min-width:150px;cursor:pointer}
+.keybtn:hover{background:var(--sel)}
+.keybtn.wait{border-color:var(--ink);border-style:solid}
+.keybtn.set{border-style:solid;border-color:var(--btn)}
 .try .hint{color:var(--mute);font-size:15px}
-.try .step{opacity:.4;transition:opacity .2s}.try .step.on{opacity:1}
-#tryBox{width:100%;min-height:120px;resize:vertical;background:#0b0a0b;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:14px;font:inherit;caret-color:var(--pink)}
-#tryBox:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,46,147,.18)}
-#tryPill{display:none;align-items:center;gap:12px;margin-top:14px;background:#111010;border:1px solid #3a2535;border-radius:99px;padding:8px 22px 8px 8px;width:max-content}
+.try .step{opacity:.85;transition:opacity .2s}.try .step.on{opacity:1}
+#tryBox{width:100%;min-height:120px;resize:vertical;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:14px;font:inherit;caret-color:var(--ink)}
+#tryBox:focus{border-color:var(--btn)}
+#tryPill{display:none;align-items:center;gap:12px;margin-top:14px;background:var(--plane);border:1px solid var(--line);border-radius:99px;padding:8px 22px 8px 8px;width:max-content}
 #tryPill.show{display:inline-flex}
 #tryMsg{margin-top:12px;font-size:14px;color:var(--mute);min-height:20px}
 section{padding:54px 0}
-h2{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;margin-bottom:8px}
+h2{font-size:clamp(22px,3.5vw,30px);font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
 .lead{color:var(--mute);margin-bottom:26px}
 ol{list-style:none;counter-reset:s;display:grid;gap:12px;max-width:680px;padding:0}
-ol li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;position:relative}
-ol li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center}
+ol li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px 16px 62px;position:relative}
+ol li::before{content:counter(s);position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--sel);color:var(--ink);font:600 14px var(--mono);display:grid;place-items:center}
 ol li small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.fc h3{font-size:19px;margin-bottom:6px}.fc h3 b{color:var(--pink);margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.fc h3{font-size:17px;font-weight:600;margin-bottom:6px}.fc h3 b{color:var(--mute);font:500 14px var(--mono);margin-right:8px}
 .fc p{color:var(--mute);font-size:15px;margin-bottom:10px}
-.fc .t{font-size:14px;border-left:3px solid var(--pink);padding-left:10px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;max-width:680px}
+.fc .t{font-size:14px;border-left:2px solid var(--line);padding-left:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px;max-width:680px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--mute);margin-top:8px;font-size:16px}
-.cta{text-align:center;padding:60px 0 70px;background:radial-gradient(60% 90% at 50% 100%,#3d1029 0%,transparent 70%)}
+.cta{text-align:center;padding:60px 22px 70px}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
-    <div class="brand"><span class="logo"><svg viewBox="0 0 34 34" fill="none" stroke="#0b0a0b" stroke-width="3.6" stroke-linecap="round"><path d="M5 17v0M11 11v12M17 6v22M23 12v10M29 15v4"/></svg></span>Voxa</div>
+    <div class="brand"><span class="logo"><svg viewBox="0 0 34 34" fill="none" stroke="#141516" stroke-width="3.6" stroke-linecap="round"><path d="M5 17v0M11 11v12M17 6v22M23 12v10M29 15v4"/></svg></span>Voxa</div>
     <div><a class="l" href="#try">Try it</a><a class="l" href="#setup">Setup</a><a class="l" href="#features">Features</a><a class="l" href="#faq">FAQ</a></div>
   </nav>
 
   <header class="hero">
     <h1>Hold a key.<br><em>Speak. Let go.</em></h1>
     <p class="sub">Free voice dictation for Windows. Clean text lands wherever your cursor is, for essays, code, and talking to your AI.</p>
-    <a class="btn" href="https://github.com/sharunraj/voxa/releases/latest">Download for Windows</a><a class="btn2" href="https://www.youtube.com/@BencStudio?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#ff2e93"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>Subscribe <small>optional</small></a>
+    <a class="btn" href="https://github.com/sharunraj/voxa/releases/latest">Download for Windows</a><a class="btn2" href="https://www.youtube.com/@BencStudio?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>Subscribe <small>optional</small></a>
     <p class="note">Windows 10 or 11 · about 80 MB · free. Subscribing is optional, but it helps me build more free tools.</p>
-    <div class="pill" aria-hidden="true"><span class="logo"><svg viewBox="0 0 34 34" fill="none" stroke="#0b0a0b" stroke-width="3.6" stroke-linecap="round"><path d="M5 17v0M11 11v12M17 6v22M23 12v10M29 15v4"/></svg></span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="pill" aria-hidden="true"><span class="logo"><svg viewBox="0 0 34 34" fill="none" stroke="#141516" stroke-width="3.6" stroke-linecap="round"><path d="M5 17v0M11 11v12M17 6v22M23 12v10M29 15v4"/></svg></span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   </header>
 
   <section id="try">
@@ -95,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
       <div class="step" id="st2"><p class="hint" style="margin-bottom:10px"><b style="color:var(--ink)">2. Click inside the box below</b> so you see the blinking cursor.</p>
       <textarea id="tryBox" placeholder="Click here, then hold your key and talk..." spellcheck="false"></textarea></div>
       <div class="step" id="st3"><p class="hint" style="margin-top:12px"><b style="color:var(--ink)">3. Hold your key, speak, let go.</b> Your words appear at the cursor.</p></div>
-      <div id="tryPill"><span class="logo"><svg viewBox="0 0 34 34" fill="none" stroke="#0b0a0b" stroke-width="3.6" stroke-linecap="round"><path d="M5 17v0M11 11v12M17 6v22M23 12v10M29 15v4"/></svg></span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div id="tryPill"><span class="logo"><svg viewBox="0 0 34 34" fill="none" stroke="#141516" stroke-width="3.6" stroke-linecap="round"><path d="M5 17v0M11 11v12M17 6v22M23 12v10M29 15v4"/></svg></span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       <div id="tryMsg"></div>
     </div>
   </section>
@@ -145,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 <div class="cta">
   <h2>Stop typing everything.</h2>
   <p class="lead">Talk about 3x faster than you type.</p>
-  <a class="btn" href="https://github.com/sharunraj/voxa/releases/latest">Download for Windows</a><a class="btn2" href="https://www.youtube.com/@BencStudio?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#ff2e93"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>Subscribe <small>optional</small></a>
+  <a class="btn" href="https://github.com/sharunraj/voxa/releases/latest">Download for Windows</a><a class="btn2" href="https://www.youtube.com/@BencStudio?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>Subscribe <small>optional</small></a>
 </div>
 <footer>Voxa · <a href="https://github.com/sharunraj/voxa">Source on GitHub</a> · Based on <a href="https://github.com/bennettc1213/voxa">Voxa by bennettc1213</a></footer>
 <script>
