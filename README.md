@@ -9,7 +9,7 @@ Click the link, then download **Voxa-Windows.zip** under *Assets*.
 
 ## Features
 
-Hold to talk · Hands-free (double-tap to lock) · Auto clean-up · Backtrack ("2, actually 3") · Smart lists · Voice commands ("new line", "press enter") · Command Mode ("Hey Voxa, make this formal") · Styles · Dictionary · Snippets · Any language · Mic picker · Usage bar
+Hold to talk · Hands-free (double-tap to lock) · Auto clean-up · Backtrack ("2, actually 3") · Smart lists · Voice commands ("new line", "press enter") · Command Mode ("Hey Voxa, make this formal") · Auto style (picks Prompt, Email, Chat or Notes from the app you dictate into, the window title never leaves your PC) · Dictionary · Snippets · Any language · Mic picker · Usage bar (in Settings)
 
 ## Setup (2 minutes)
 
