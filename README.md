@@ -5,7 +5,7 @@ Use it for essays, code, and talking to your AI. You speak about 3x faster than 
 
 ## [⬇ Download for Windows](../../releases/latest)
 
-Click the link, then download **Voxa-Windows.zip** under *Assets*.
+Click the link, then download the **Voxa-Setup** `.exe` under *Assets*.
 
 ## Features
 
@@ -13,7 +13,7 @@ Hold to talk · Hands-free (double-tap to lock) · Auto clean-up · Backtrack ("
 
 ## Setup (2 minutes)
 
-1. **Unzip** the download and open `Voxa.exe`.
+1. **Run the installer.** Voxa opens when it's done and adds desktop and Start menu shortcuts.
    If Windows shows a blue warning, click **More info**, then **Run anyway**. It shows because the app isn't code-signed.
 2. **Paste a free Groq key** into Settings. Get one at [console.groq.com/keys](https://console.groq.com/keys).
 3. **Pick your talk key.** Click the Talk key box and press the key you want. That key stops typing while it's bound, so choose one you never use.
