@@ -23,7 +23,7 @@ Closing the window keeps Voxa running in the system tray. Right-click the tray i
 
 ## Privacy
 
-Voxa runs on your PC. Audio is sent to Groq only to be transcribed, using your own key.
+Voxa runs on your PC. Audio is sent to Groq to be transcribed, and the text is sent there for clean-up, along with your dictionary words. Command Mode also sends the text you've selected. All of it uses your own key. Your history and settings stay on your PC.
 
 ## Build it yourself
 
